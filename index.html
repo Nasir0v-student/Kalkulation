@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Calculator+</title>
+</head>
+<body>
+
+    <h1>Calculator+</h1>
+    
+    <div class="main-container">
+        <!-- Блок с процентами слева -->
+        <div class="percentage-input" id="percentageInput">
+            <h3>Проценты</h3>
+            <input type="text" id="percentageValue" placeholder="Введите проценты">
+            <input type="text" id="baseValue" placeholder="От какого числа?">
+            <button onclick="calculatePercentageValue()">Вычислить процент</button>
+        </div>
+
+        <!-- Основной калькулятор по центру -->
+        <div class="calculator">
+            <input type="text" id="numbers" placeholder="Введите выражение или число" onfocus="this.select()">
+            
+            <div class="buttons">
+                <button onclick="appendOperator('1')">1</button>
+                <button onclick="appendOperator('2')">2</button>
+                <button onclick="appendOperator('3')">3</button>
+                <button onclick="appendOperator('4')">4</button>
+                <button onclick="appendOperator('5')">5</button>
+                <button onclick="appendOperator('6')">6</button>
+                <button onclick="appendOperator('7')">7</button>
+                <button onclick="appendOperator('8')">8</button>
+                <button onclick="appendOperator('9')">9</button>
+                <button onclick="appendOperator('0')">0</button>
+                <button onclick="appendOperator('.')">.</button> 
+                <button onclick="appendOperator('(')">(</button>
+                <button onclick="appendOperator(')')">)</button>
+                <button onclick="appendOperator('+')">+</button>
+                <button onclick="appendOperator('-')">-</button>
+                <button onclick="appendOperator('*')">*</button>
+                <button onclick="appendOperator('/')">/</button>
+                <button onclick="togglePercentageInput()">%</button>
+                <button onclick="togglePowerInput()">^</button>
+                <button onclick="calculate()">Вычислить</button>
+                <button onclick="clearCalculator()">Очистить</button>
+            </div>
+            
+            <p id="result">Результат: 0</p>
+            
+            <div id="unitsConverter">
+                <h3>Конвертер единиц измерения</h3>
+                <input type="text" id="unitValue" placeholder="Введите значение">
+                <select id="fromUnit">
+                    <option value="мм">мм</option>
+                    <option value="см">см</option>
+                    <option value="м">м</option>
+                    <option value="км">км</option>
+                    <option value="дюймы">дюймы</option>
+                    <option value="футы">футы</option>
+                    <option value="ярды">ярды</option>
+                    <option value="мили">мили</option>
+                </select>
+                <span>в</span>
+                <select id="toUnit">
+                    <option value="мм">мм</option>
+                    <option value="см">см</option>
+                    <option value="м">м</option>
+                    <option value="км">км</option>
+                    <option value="дюймы">дюймы</option>
+                    <option value="футы">футы</option>
+                    <option value="ярды">ярды</option>
+                    <option value="мили">мили</option>
+                </select>
+                <button onclick="convertUnits()">Конвертировать</button>
+            </div>
+        </div>
+
+        <!-- Блок со степенью справа -->
+        <div class="power-input" id="powerInput">
+            <h3>Степень</h3>
+            <input type="text" id="baseNumber" placeholder="Введите число">
+            <input type="text" id="exponentNumber" placeholder="Введите степень">
+            <button onclick="calculatePower()">Вычислить степень</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="d-flex flex-column">
+                <p>Калькулятор "Calculator+"</p>
+                <p>Для того чтобы зарегистрироваться пишите желаемый Nickname, ваш Email и Password вот сюда:
+                   <a href="mailto:hollyjammer2@gmail.com">hollyjammer2@gmail.com</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    function appendOperator(operator) {
+        document.getElementById('numbers').value += operator;
+        document.getElementById('numbers').focus();
+    }
+
+    function calculate() {
+        let input = document.getElementById('numbers').value.replace(',', '.'); 
+        let result;
+
+        try {
+            result = eval(input);
+            if (result === Infinity || result === -Infinity) {
+                throw new Error("Ошибка: деление на ноль");
+            }
+            
+            if (isNaN(result)) {
+                throw new Error("Ошибка в вычислении");
+            }
+            
+            document.getElementById('result').innerHTML = 'Результат: ' + result;
+
+        } catch (error) {
+            document.getElementById('result').innerHTML = 'Ошибка';
+        }
+    }
+    
+    function togglePercentageInput() {
+        // Эта функция больше не нужна, но оставим для совместимости
+    }
+
+    function togglePowerInput() {
+        // Эта функция больше не нужна, но оставим для совместимости
+    }
+
+    function calculatePercentageValue() {
+        const percentage = parseFloat(document.getElementById('percentageValue').value);
+        const base = parseFloat(document.getElementById('baseValue').value);
+        if (!isNaN(percentage) && !isNaN(base)) {
+            const result = (percentage / 100) * base;
+            document.getElementById('result').innerHTML = 'Результат: ' + result;
+            document.getElementById('percentageValue').value = '';
+            document.getElementById('baseValue').value = '';
+        } else {
+            document.getElementById('result').innerHTML = 'Ошибка';
+        }
+    }
+
+    function calculatePower() {
+        const base = parseFloat(document.getElementById('baseNumber').value);
+        const exponent = parseFloat(document.getElementById('exponentNumber').value);
+        
+        if (!isNaN(base) && !isNaN(exponent)) {
+            const result = Math.pow(base, exponent);
+            document.getElementById('result').innerHTML = 'Результат: ' + result;
+            document.getElementById('baseNumber').value = '';
+            document.getElementById('exponentNumber').value = '';
+        } else {
+            document.getElementById('result').innerHTML = 'Ошибка';
+        }
+    }
+
+    function clearCalculator() {
+        document.getElementById('numbers').value = '';
+        document.getElementById('result').innerHTML = 'Результат: 0';
+        document.getElementById('percentageValue').value = '';
+        document.getElementById('baseValue').value = '';
+        document.getElementById('baseNumber').value = '';
+        document.getElementById('exponentNumber').value = '';
+    }
+
+    function convertUnits() {
+        const value = parseFloat(document.getElementById('unitValue').value);
+        const fromUnit = document.getElementById('fromUnit').value;
+        const toUnit = document.getElementById('toUnit').value;
+
+        if (isNaN(value)) {
+            document.getElementById('result').innerHTML = 'Ошибка: неверное значение';
+            return;
+        }
+
+        let meters;
+
+        switch (fromUnit) {
+            case 'мм': meters = value / 1000; break;
+            case 'см': meters = value / 100; break;
+            case 'м': meters = value; break;
+            case 'км': meters = value * 1000; break;
+            case 'дюймы': meters = value * 0.0254; break;
+            case 'футы': meters = value * 0.3048; break;
+            case 'ярды': meters = value * 0.9144; break;
+            case 'мили': meters = value * 1609.34; break;
+            default:
+                document.getElementById('result').innerHTML = 'Ошибка: неверная исходная единица измерения';
+                return;
+        }
+
+        let result;
+        switch (toUnit) {
+            case 'мм': result = meters * 1000; break;
+            case 'см': result = meters * 100; break;
+            case 'м': result = meters; break;
+            case 'км': result = meters / 1000; break;
+            case 'дюймы': result = meters / 0.0254; break;
+            case 'футы': result = meters / 0.3048; break;
+            case 'ярды': result = meters / 0.9144; break;
+            case 'мили': result = meters / 1609.34; break;
+            default:
+                document.getElementById('result').innerHTML = 'Ошибка: неверная конечная единица измерения';
+                return;
+        }
+
+        document.getElementById('result').innerHTML = 'Результат: ' + result.toFixed(5) + ' ' + toUnit; 
+    }
+    </script>
+
+</body>
+</html>
